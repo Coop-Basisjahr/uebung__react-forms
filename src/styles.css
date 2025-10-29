@@ -1,0 +1,60 @@
+* {
+    box-sizing: border-box;
+    text-align: center;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: aliceblue;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(50em, 100vw);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: .4em;
+    width: min(20em, 100vw);
+}
+
+input {
+    text-align: left;
+}
+
+input[type="submit"] {
+    text-align: center;
+}
+
+.employee-container {
+    margin-top: 2rem;
+    width: 100%;
+    display: flex;
+    gap: 1em;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.employee-card {
+    text-align: left;
+    border-radius: 1em;
+    padding: .8em 1.2em;
+    overflow: hidden;
+    background: white;
+    transition: background-color ease .3s;
+}
+
+.employee-card:hover {
+    cursor: pointer;
+    background: rgb(255, 184, 184);
+}
+
+.text-bold {
+    font-weight: bold;
+}
