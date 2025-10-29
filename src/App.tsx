@@ -1,14 +1,6 @@
 import { useState } from "react";
 import EmployeeCard from "./components/EmployeeCard";
 
-type FormType = {
-    firstName: string;
-    lastName: string;
-    age: string;
-    department: string;
-}
-
-
 type Department = "HR" | "IT" | "Marketing"
 export type Employee = {
     id: number;
@@ -18,30 +10,21 @@ export type Employee = {
     department: Department;
 }
 
+// TODO: Type für das Formularobjekt erstellen
+
 function App() {
 
-    const [form, setForm] = useState<FormType>({
-        firstName: "",
-        lastName: "",
-        age: "",
-        department: ""
-    });
+    // TODO: Initiales Formularobjekt erstellen
 
     const [employees, setEmployees] = useState<Employee[]>([]);
 
 
-    const updateForm = (e: React.ChangeEvent<HTMLInputElement>) => setForm({
-        ...form,
-        [e.target.name]: e.target.value
-    })
+    const updateForm = (e: React.ChangeEvent<HTMLInputElement>) => {
+        // TODO: Formularobjekt aktualisieren
+    }
 
     const resetForm = () => {
-        setForm({
-            firstName: "",
-            lastName: "",
-            age: "",
-            department: ""
-        })
+        // TODO: Formularobjekt zurücksetzen
     }
 
     const addEmployee = (e: Employee) => {
@@ -58,56 +41,15 @@ function App() {
     const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        const employee: Employee = {
-            id: Math.random(),
-            firstName: form.firstName,
-            lastName: form.lastName,
-            age: Number(form.age),
-            department: form.department as Department
-        };
-
-        addEmployee(employee)
-
-        resetForm();
+        // TODO: 1. Neuen Employee mit dem richtigen Typ erstellen.
+        // TODO: 2. Employee hinzufügen mit `addEmployee()`
+        // TODO: 3. Formular zurücksetzen mit `resetForm()`
     }
 
     return <>
         <h1>Mitarbeiterverwaltung</h1>
-        <form onSubmit={onSubmit}>
-            <input
-                type="text"
-                name="firstName"
-                value={form.firstName}
-                onChange={updateForm}
-                placeholder="Vorname"
-                required />
-
-            <input
-                type="text"
-                name="lastName"
-                value={form.lastName}
-                onChange={updateForm}
-                placeholder="Nachname"
-                required />
-
-            <input
-                type="number"
-                name="age"
-                value={form.age}
-                onChange={updateForm}
-                placeholder="Alter"
-                required />
-
-            <input
-                type="text"
-                name="department"
-                value={form.department}
-                onChange={updateForm}
-                placeholder="Abteilung"
-                required />
-            <input type="submit" value="Neuen Mitarbeiter erstellen" />
-        </form>
-
+        {/* TODO: Formular erstellen mit allen Feldern vollsändig erstellen und korrekt mit dem Formularobjekt verknüpfen. */}
+        {/* TODO: `onSubmit()` aufrufen, wenn das Formular abgesendet wird.  */}
         <div className="employee-container">
             {employees.map(e => <EmployeeCard
                 key={e.id}
